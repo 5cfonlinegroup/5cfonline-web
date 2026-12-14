@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<section><h2>Semua Produk</h2><p class="muted">Cari dan filter berdasarkan kategori.</p>
+<form class="row" method="get"><div><label>Cari</label><input name="q" value="{{q}}" placeholder="Nama produk..."></div>
+<div><label>Kategori</label><select name="kategori"><option value="">Semua</option>{% for c in cats %}<option {{'selected' if c==cat}}>{{c}}</option>{% endfor %}</select></div>
+<button class="btn">Filter</button></form>
+<div class="grid">{% for p in products %}
+<div class="card"><span class="tag">{{p.category}}</span><h3>{{p.name}}</h3><p class="muted">{{p.description}}</p>
+<div class="price">{{rupiah(p.price)}}</div>
+<details><summary>Pesan sekarang</summary><form method="post" action="{{url_for('order',pid=p.id)}}">
+<label>Nama</label><input name="name" required><label>Email</label><input name="email" type="email" required>
+<label>Qty</label><input name="qty" type="number" value="1" min="1"><label>Catatan</label><input name="note">
+<button class="btn sm">Kirim Order</button></form></details></div>
+{% else %}<p class="muted">Tidak ada produk yang cocok.</p>{% endfor %}</div></section>
+{% endblock %}

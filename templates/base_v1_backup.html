@@ -1,0 +1,8 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title or '5CFOnline Group — Produk Digital & Jasa Kreatif'}}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+<header><div class="wrap"><nav><a class="logo" href="{{url_for('home')}}">5CF<b>Online</b></a>
+<a href="{{url_for('products')}}">Produk</a><a href="{{url_for('contact')}}">Kontak</a><span class="sp"></span>
+{% if session.uid %}<a href="{{url_for('admin')}}">Admin</a><a href="{{url_for('logout')}}">Logout</a>{% else %}<a href="{{url_for('login')}}">Login</a>{% endif %}
+<a class="btn sm" href="{{url_for('products')}}">Lihat Produk</a></nav></div></header>
+<main class="wrap">{% with m=get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="msg {{c}}">{{t}}</div>{% endfor %}{% endwith %}{% block body %}{% endblock %}</main>
+<footer><div class="wrap">© 2026 5CFOnline Group — Produk digital, desain kreatif, dan edukasi bisnis online.</div></footer></body></html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<section><div class="box"><h2>Lacak Order</h2><p class="muted">Masukkan kode order yang Anda terima saat checkout (contoh: 5CF-XXXXXX).</p>
+<form method="post" class="inline"><input name="code" placeholder="5CF-XXXX" required style="max-width:260px"><button class="btn">Lacak</button></form>
+{% if o %}<hr><p><b>Kode:</b> {{o.code}} &nbsp; <b>Status:</b> <span class="tag">{{o.status}}</span></p>
+<p><b>Nama:</b> {{o.name}} &nbsp; <b>Email:</b> {{o.email}}</p>
+<table>{% for it in items %}<tr><td>{{it.name}} × {{it.qty}}</td><td style="text-align:right">{{rupiah(it.price*it.qty)}}</td></tr>{% endfor %}
+<tr><td><b>Total</b></td><td style="text-align:right"><b>{{rupiah(o.total)}}</b></td></tr></table>
+<p class="muted" style="font-size:13px">Status: baru → diproses → lunas → selesai. Ada kendala? <a href="{{url_for('contact')}}">Hubungi kami</a>.</p>{% endif %}
+</div></section>
+{% endblock %}

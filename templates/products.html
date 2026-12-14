@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<section><h2>Semua Produk</h2><p class="muted">Cari dan filter berdasarkan kategori.</p>
+<form class="row" method="get"><div><label>Cari</label><input name="q" value="{{q}}" placeholder="Nama produk..."></div>
+<div><label>Kategori</label><select name="kategori"><option value="">Semua</option>{% for c in cats %}<option {{'selected' if c==cat}}>{{c}}</option>{% endfor %}</select></div>
+<button class="btn">Filter</button></form>
+<div class="grid">{% for p in products %}
+<div class="card">{% if p.image %}<img class="thumb" src="{{p.image}}" alt="{{p.name}}">{% endif %}
+<span class="tag">{{p.category}}</span><h3><a href="{{url_for('product_detail',pid=p.id)}}">{{p.name}}</a></h3>
+<p class="muted">{{p.description}}</p>
+<div class="price">{{rupiah(p.price)}}{% if p.old_price %}<span class="old">{{rupiah(p.old_price)}}</span>{% endif %}</div>
+{% if p.stock<=5 %}<p class="low">⚠️ Stok tersisa {{p.stock}}</p>{% endif %}
+<form method="post" action="{{url_for('cart_add',pid=p.id)}}" class="inline">
+<input name="qty" type="number" value="1" min="1" class="qty"><button class="btn sm">+ Keranjang</button>
+<a class="btn ghost sm" href="{{url_for('product_detail',pid=p.id)}}">Detail</a></form></div>
+{% else %}<p class="muted">Tidak ada produk yang cocok.</p>{% endfor %}</div></section>
+{% endblock %}

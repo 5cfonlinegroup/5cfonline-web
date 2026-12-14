@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<section><h2>Keranjang Belanja</h2>
+{% if items %}
+<form method="post" action="{{url_for('cart_update')}}">
+<table><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+{% for it in items %}<tr>
+<td>{{it.p.name}}<br><span class="muted">{{it.p.category}}</span></td>
+<td>{{rupiah(it.p.price)}}</td>
+<td><input name="{{it.p.id}}" type="number" value="{{it.qty}}" min="0" style="width:80px;margin:0"></td>
+<td>{{rupiah(it.sub)}}</td>
+<td><form method="post" action="{{url_for('cart_del',pid=it.p.id)}}"><button class="btn ghost sm">Hapus</button></form></td>
+</tr>{% endfor %}</table>
+<button class="btn ghost sm" style="margin-top:10px">Perbarui Qty</button></form>
+
+<form method="post" action="{{url_for('cart_promo')}}" class="inline" style="margin:18px 0">
+<input name="promo" placeholder="Kode promo (HEMAT10 / PROMOWEB)" value="{{code}}" style="max-width:280px">
+<button class="btn ghost sm">Pakai Kode</button></form>
+<p><b>Subtotal:</b> {{rupiah(total)}}{% if disc %} &nbsp; <b>Diskon ({{code}} {{pct}}%):</b> -{{rupiah(disc)}} &nbsp; <b>Total:</b> {{rupiah(total-disc)}}{% endif %}</p>
+<a class="btn" href="{{url_for('checkout')}}">Checkout Sekarang →</a>
+<a class="btn ghost" href="{{url_for('products')}}">Lanjut Belanja</a>
+{% else %}<p class="muted">Keranjang kosong.</p><a class="btn" href="{{url_for('products')}}">Lihat Produk</a>{% endif %}
+</section>
+{% endblock %}

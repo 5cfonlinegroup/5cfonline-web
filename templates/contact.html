@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="box"><h2>Hubungi Kami</h2><p class="muted">Isi form — tim kami membalas maksimal 1×24 jam kerja.</p>
+<form method="post"><label>Nama *</label><input name="name" required><label>Email *</label><input name="email" type="email" required>
+<label>WhatsApp</label><input name="phone"><label>Kebutuhan / Minat</label>
+<select name="interest"><option>Umum</option><option>Ebook</option><option>Desain</option><option>Logo</option><option>CV/Resume</option><option>AI Prompts</option><option>Coaching</option></select>
+<label>Pesan</label><textarea name="message" rows="4"></textarea><button class="btn" style="width:100%">Kirim Pesan</button></form></div>
+{% endblock %}

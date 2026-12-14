@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<section><div class="box" style="max-width:640px"><h2>✅ Order Berhasil Dibuat!</h2>
+<p>Kode order Anda:</p><p class="code-big">{{o.code}}</p>
+<p class="muted">Simpan kode ini untuk melacak status. Instruksi pembayaran dikirim ke <b>{{o.email}}</b>.</p>
+<table>{% for it in items %}<tr><td>{{it.name}} × {{it.qty}}</td><td style="text-align:right">{{rupiah(it.price*it.qty)}}</td></tr>{% endfor %}
+{% if o.discount %}<tr><td>Diskon {{o.promo}}</td><td style="text-align:right">-{{rupiah(o.discount)}}</td></tr>{% endif %}
+<tr><td><b>Total</b></td><td style="text-align:right"><b>{{rupiah(o.total)}}</b></td></tr></table>
+<p style="margin-top:16px">
+{% if midtrans_ready %}
+<form method="post" action="{{url_for('pay_now',code=o.code)}}" style="display:inline"><button class="btn">Bayar Sekarang (Midtrans)</button></form>
+{% else %}
+<span class="tag">Pembayaran manual</span> <span class="muted">Gateway Midtrans belum aktif — instruksi transfer menyusul via email/WA. Tombol bayar online aktif setelah MIDTRANS_SERVER_KEY diisi.</span>
+{% endif %}
+<a class="btn ghost" href="{{url_for('track',code=o.code)}}">Lacak Order Saya</a>
+<a class="btn ghost" href="{{url_for('products')}}">Belanja Lagi</a></p></div></section>
+{% endblock %}

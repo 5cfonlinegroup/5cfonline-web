@@ -1,0 +1,12 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title or '5CFOnline Group — Produk Digital & Jasa Kreatif'}}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>"></head><body>
+<header><div class="wrap"><nav><a class="logo" href="{{url_for('home')}}">5CF<b>Online</b></a>
+<a href="{{url_for('products')}}">Produk</a><a href="{{url_for('track')}}">Lacak Order</a><a href="{{url_for('contact')}}">Kontak</a><span class="sp"></span>
+<a href="{{url_for('cart_view')}}">🛒 Keranjang{% set n=(session.get('cart') or {}).values()|sum %}{% if n %} ({{n}}){% endif %}</a>
+{% if session.uid %}<a href="{{url_for('admin')}}">Admin</a><a href="{{url_for('logout')}}">Logout</a>{% else %}<a href="{{url_for('login')}}">Login</a>{% endif %}
+<a class="btn sm" href="{{url_for('products')}}">Belanja</a></nav></div></header>
+<main class="wrap">{% with m=get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="msg {{c}}">{{t}}</div>{% endfor %}{% endwith %}{% block body %}{% endblock %}</main>
+<a class="wa" href="https://wa.me/6281234567890?text=Halo%205CFOnline,%20saya%20mau%20tanya-tanya%20produk" target="_blank" rel="noopener" title="Chat WhatsApp">💬</a>
+<footer><div class="wrap">© 2026 5CFOnline Group — Produk digital, desain kreatif, dan edukasi bisnis online.<br>
+<a href="{{url_for('products')}}">Produk</a> · <a href="{{url_for('track')}}">Lacak Order</a> · <a href="{{url_for('contact')}}">Kontak</a></div></footer></body></html>

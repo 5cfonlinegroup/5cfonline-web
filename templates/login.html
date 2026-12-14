@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="box"><h2>Login Admin</h2><p class="muted">Akses khusus pengelola 5CFOnline.</p>
+<form method="post"><label>Username</label><input name="username" required><label>Password</label><input name="password" type="password" required>
+<button class="btn" style="width:100%">Login</button></form>
+<p class="muted" style="font-size:13px">Default awal: admin / changeme123 — ganti via env ADMIN_PASSWORD sebelum produksi.</p></div>
+{% endblock %}

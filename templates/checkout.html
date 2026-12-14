@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<section><h2>Checkout</h2>
+{% if items %}
+<div class="two"><div class="card"><h3>Ringkasan Order</h3>
+<table>{% for it in items %}<tr><td>{{it.p.name}} × {{it.qty}}</td><td style="text-align:right">{{rupiah(it.sub)}}</td></tr>{% endfor %}
+<tr><td><b>Subtotal</b></td><td style="text-align:right"><b>{{rupiah(total)}}</b></td></tr>
+{% if disc %}<tr><td>Diskon {{code}} ({{pct}}%)</td><td style="text-align:right">-{{rupiah(disc)}}</td></tr>
+<tr><td><b>Total Bayar</b></td><td style="text-align:right"><b>{{rupiah(total-disc)}}</b></td></tr>{% endif %}</table></div>
+
+<form class="card" method="post">
+<label>Nama Lengkap *</label><input name="name" required>
+<label>Email *</label><input name="email" type="email" required>
+<label>WhatsApp</label><input name="phone" placeholder="08xxxxxxxxxx">
+<label>Alamat (opsional, untuk produk fisik/konsultasi)</label><textarea name="address" rows="2"></textarea>
+<label>Metode Pembayaran</label>
+<select name="payment">{% for v,l in methods %}<option value="{{v}}">{{l}}</option>{% endfor %}</select>
+<button class="btn" style="width:100%">Buat Order</button>
+<p class="muted" style="font-size:13px">Setelah klik, Anda mendapat kode order untuk lacak status & pembayaran.</p></form></div>
+{% else %}<p class="muted">Keranjang kosong.</p><a class="btn" href="{{url_for('products')}}">Lihat Produk</a>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<div class="hero"><h1>Bangun Bisnis Online<br><span>Lebih Cepat & Praktis</span></h1>
+<p class="lead">Ebook, desain Canva, logo, CV, AI prompts, dan coaching 1-on-1 — semua dibuat untuk membantu Anda mulai dan bertumbuh secara online.</p>
+<a class="btn" href="{{url_for('products')}}">Mulai Sekarang</a> <a class="btn ghost" href="{{url_for('contact')}}">Konsultasi Gratis</a></div>
+<section><h2>Produk Unggulan</h2><p class="muted">Paling banyak dibeli dan direkomendasikan.</p>
+<div class="grid">{% for p in products %}
+<div class="card"><span class="tag">{{p.category}}</span><h3>{{p.name}}</h3><p class="muted">{{p.description}}</p>
+<div class="price">{{rupiah(p.price)}}</div>
+<details><summary>Pesan sekarang</summary><form method="post" action="{{url_for('order',pid=p.id)}}">
+<label>Nama</label><input name="name" required><label>Email</label><input name="email" type="email" required>
+<label>Qty</label><input name="qty" type="number" value="1" min="1"><label>Catatan</label><input name="note">
+<button class="btn sm">Kirim Order</button></form></details></div>{% endfor %}</div></section>
+<section><h2>Kenapa 5CFOnline?</h2><div class="feats">
+<div class="card"><h3>⚡ Instan & Praktis</h3><p class="muted">Produk digital siap pakai, langsung bisa digunakan setelah pembayaran terkonfirmasi.</p></div>
+<div class="card"><h3>💬 Support Pemula</h3><p class="muted">Bahasa sederhana, cocok untuk yang baru mulai bisnis online.</p></div>
+<div class="card"><h3>🎯 Fokus Hasil</h3><p class="muted">Setiap produk dirancang untuk menyelesaikan masalah nyata.</p></div>
+<div class="card"><h3>🤝 Coaching 1-on-1</h3><p class="muted">Pendampingan langsung sampai paham dan bisa eksekusi.</p></div></div></section>
+{% endblock %}

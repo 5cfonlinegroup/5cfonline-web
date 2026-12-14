@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<section><p><a href="{{url_for('products')}}">← Semua Produk</a></p>
+<div class="two">
+<div>{% if p.image %}<img class="bigthumb" src="{{p.image}}" alt="{{p.name}}">{% endif %}</div>
+<div><span class="tag">{{p.category}}</span><h1 style="font-size:32px">{{p.name}}</h1>
+<p>{{p.description}}</p>
+<div class="price big">{{rupiah(p.price)}}{% if p.old_price %}<span class="old">{{rupiah(p.old_price)}}</span>{% endif %}</div>
+<p class="muted">Stok tersedia: <b>{{p.stock}}</b></p>
+<form method="post" action="{{url_for('cart_add',pid=p.id)}}" class="inline">
+<input name="qty" type="number" value="1" min="1" class="qty"><button class="btn">+ Masukkan Keranjang</button></form>
+<p class="muted">✔ Produk digital resmi &nbsp; ✔ Garansi ganti baru &nbsp; ✔ Dikirim maks. 1×24 jam setelah lunas</p></div></div>
+{% if related %}<h2>Produk Terkait</h2><div class="grid">{% for r in related %}
+<div class="card"><span class="tag">{{r.category}}</span><h3><a href="{{url_for('product_detail',pid=r.id)}}">{{r.name}}</a></h3>
+<div class="price">{{rupiah(r.price)}}</div>
+<form method="post" action="{{url_for('cart_add',pid=r.id)}}"><button class="btn sm">+ Keranjang</button></form></div>{% endfor %}</div>{% endif %}
+</section>
+{% endblock %}

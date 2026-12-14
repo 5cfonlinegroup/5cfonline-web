@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% block body %}
+<section><h2>Dashboard Admin</h2>
+<div class="stats">
+<div class="stat"><b>{{stats.products}}</b>Produk</div>
+<div class="stat"><b>{{stats.orders}}</b>Order</div>
+<div class="stat"><b>{{stats.leads}}</b>Lead masuk</div>
+<div class="stat"><b>{{rupiah(stats.income)}}</b>Pendapatan Lunas</div>
+<div class="stat"><b>{{rupiah(stats.pending)}}</b>Total Order Aktif</div></div>
+<p class="muted">Ekspor data: <a href="{{url_for('export_csv',table='orders')}}">orders.csv</a> ·
+<a href="{{url_for('export_csv',table='leads')}}">leads.csv</a> · <a href="{{url_for('export_csv',table='products')}}">products.csv</a></p>
+{% if top %}<h3>Produk Terlaris</h3><table>{% for t in top %}<tr><td>{{t.name}}</td><td>{{t.q}} terjual</td></tr>{% endfor %}</table>{% endif %}
+</section>
+
+<section><h2>Tambah / Edit Produk</h2>
+<form class="card" id="pform" method="post" enctype="multipart/form-data" action="{{url_for('product_save')}}">
+<input type="hidden" name="id" id="f_id">
+<div class="row"><div><label>Nama *</label><input name="name" id="f_name" required></div>
+<div><label>Kategori</label><input name="category" id="f_cat"></div>
+<div><label>Harga (Rp)</label><input name="price" id="f_price" type="number" value="0"></div>
+<div><label>Harga Coret (Rp)</label><input name="old_price" id="f_old" type="number" value="0"></div>
+<div><label>Stok</label><input name="stock" id="f_stock" type="number" value="999"></div></div>
+<label>Deskripsi</label><textarea name="description" id="f_desc" rows="2"></textarea>
+<label>Foto Produk</label><input name="image" type="file" accept="image/*">
+<label><input type="checkbox" name="featured" id="f_feat" style="width:auto"> Tampilkan sebagai unggulan</label><br>
+<button class="btn">Simpan Produk</button>
+<button type="button" class="btn ghost" onclick="resetForm()">Bersihkan (tambah baru)</button>
+<small id="f_hint" class="muted"></small></form>
+<table><tr><th>Foto</th><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Unggulan</th><th>Aksi</th></tr>
+{% for p in products %}<tr><td>{% if p.image %}<img class="mini" src="{{p.image}}" alt="">{% endif %}</td>
+<td>{{p.name}}</td><td>{{p.category}}</td><td>{{rupiah(p.price)}}</td><td>{{p.stock}}</td><td>{{'★' if p.featured}}</td>
+<td><button type="button" class="btn sm" onclick="editP({{p.id}},'{{p.name|e}}','{{p.category|e}}',{{p.price}},{{p.old_price or 0}},{{p.stock}},'{{p.description|e}}',{{p.featured}})">Edit</button>
+<form method="post" action="{{url_for('product_del',pid=p.id)}}" onsubmit="return confirm('Hapus produk ini?')" style="display:inline"><button class="btn ghost sm">Hapus</button></form></td></tr>{% endfor %}</table>
+<script>
+function editP(id,name,cat,price,oldp,stock,desc,feat){
+  document.getElementById('f_id').value=id;
+  document.getElementById('f_name').value=name;
+  document.getElementById('f_cat').value=cat;
+  document.getElementById('f_price').value=price;
+  document.getElementById('f_old').value=oldp;
+  document.getElementById('f_stock').value=stock;
+  document.getElementById('f_desc').value=desc;
+  document.getElementById('f_feat').checked=!!feat;
+  document.getElementById('f_hint').textContent='Mode edit: produk #'+id+' — foto lama tetap dipakai bila tidak diupload ulang.';
+  document.getElementById('pform').scrollIntoView({behavior:'smooth'});
+}
+function resetForm(){document.getElementById('pform').reset();document.getElementById('f_id').value='';document.getElementById('f_hint').textContent='';}
+</script>
+
+<section><h2>Order Masuk</h2><table><tr><th>Kode</th><th>Pelanggan</th><th>Total</th><th>Pembayaran</th><th>Status</th><th>Aksi</th></tr>
+{% for o in orders %}<tr><td>{{o.code or ('#'+o.id|string)}}</td><td>{{o.name}}<br>{{o.email}}<br>{{o.phone or ''}}</td>
+<td>{{rupiah(o.total)}}{% if o.discount %}<br><span class="muted">Promo {{o.promo}} -{{rupiah(o.discount)}}</span>{% endif %}</td>
+<td>{{o.payment}}</td>
+<td><form method="post" action="{{url_for('set_status',table='orders',iid=o.id)}}"><select name="status" onchange="this.form.submit()" style="width:auto;margin:0">
+{% for s in ['baru','diproses','lunas','selesai','batal'] %}<option {{'selected' if o.status==s}}>{{s}}</option>{% endfor %}</select></form></td>
+<td><form method="post" action="{{url_for('del_row',table='orders',iid=o.id)}}" onsubmit="return confirm('Hapus order?')"><button class="btn ghost sm">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Belum ada order.</td></tr>{% endfor %}</table></section>
+
+<section><h2>Kode Promo</h2><form class="card inline" method="post" action="{{url_for('promo_save')}}">
+<input name="code" placeholder="KODE" required style="max-width:180px">
+<input name="pct" type="number" placeholder="Diskon %" min="1" max="90" required style="max-width:120px">
+<button class="btn sm">Simpan</button></form>
+<table>{% for pr in promos %}<tr><td><b>{{pr.code}}</b></td><td>{{pr.pct}}%</td>
+<td><form method="post" action="{{url_for('promo_del',code=pr.code)}}" onsubmit="return confirm('Hapus promo?')"><button class="btn ghost sm">Hapus</button></form></td></tr>{% endfor %}</table></section>
+
+<section><h2>Testimoni & FAQ</h2><div class="two">
+<form class="card" method="post" action="{{url_for('testi_save')}}"><h3>Tambah Testimoni</h3>
+<label>Nama</label><input name="name" required><label>Peran / Kota</label><input name="role">
+<label>Isi</label><textarea name="text" rows="3" required></textarea>
+<label>Bintang (1-5)</label><input name="stars" type="number" value="5" min="1" max="5"><button class="btn sm">Tambah</button></form>
+<form class="card" method="post" action="{{url_for('faq_save')}}"><h3>Tambah FAQ</h3>
+<label>Pertanyaan</label><input name="q" required><label>Jawaban</label><textarea name="a" rows="3" required></textarea>
+<button class="btn sm">Tambah</button></form></div>
+<table>{% for t in testimonials %}<tr><td>{{'★'*t.stars}} <b>{{t.name}}</b> — {{t.text}}</td></tr>{% endfor %}
+{% for f in faqs %}<tr><td><b>Q:</b> {{f.q}}<br><span class="muted">A: {{f.a}}</span></td></tr>{% endfor %}</table></section>
+
+<section><h2>Lead dari Form Kontak</h2><table><tr><th>Nama</th><th>Kontak</th><th>Minat</th><th>Pesan</th><th>Status</th><th>Aksi</th></tr>
+{% for l in leads %}<tr><td>{{l.name}}</td><td>{{l.email}}<br>{{l.phone}}</td><td>{{l.interest}}</td><td>{{l.message}}</td>
+<td><form method="post" action="{{url_for('set_status',table='leads',iid=l.id)}}"><select name="status" onchange="this.form.submit()" style="width:auto;margin:0">
+{% for s in ['baru','dihubungi','deal','ditutup'] %}<option {{'selected' if l.status==s}}>{{s}}</option>{% endfor %}</select></form></td>
+<td><form method="post" action="{{url_for('del_row',table='leads',iid=l.id)}}" onsubmit="return confirm('Hapus lead?')"><button class="btn ghost sm">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Belum ada lead.</td></tr>{% endfor %}</table></section>
+{% endblock %}
